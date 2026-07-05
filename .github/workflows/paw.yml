@@ -1,0 +1,32 @@
+name: Build and Package PWA
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build PWA
+        run: npm run build
+
+      - name: PWABuilder Action
+        uses: pwabuilder/pwabuilder-action@v2
+        with:
+          pwaDir: './dist'        # আপনার বিল্ড ফোল্ডারের নাম এখানে দেবেন
+          manifestPath: './dist/manifest.json' # আপনার ম্যালিস্ফেস্ট ফাইলের সঠিক পাথ
+          
